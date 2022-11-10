@@ -101,7 +101,7 @@ BONUS - After clicking the server have the ability to invite other users to the 
 ## 4. Direct Messages
 ### Create
 - As a logged in user, I should be able to select another user to start a direct message room with.
-### Acceptance Criteria: I should be able to...
+#### Acceptance Criteria: I should be able to...
 - Click on a user's Icon to see an option menu pop up.
 - Select Direct message option to start a message room with user.
 
@@ -113,6 +113,11 @@ BONUS - After clicking the server have the ability to invite other users to the 
 - See an options UI element from the direct message rooms I am a part of.
 
 ### Update
+- As a logged in user, I should be able to update the list of my current DM rooms.
+### Acceptance Criteria: I should be able to...
+- Choose to leave a DM room. The other user should still see the DM room I just left on their list.
+- When I leave a DM room, and rejoin, the messages posted should still exist.
+
 
 
 
