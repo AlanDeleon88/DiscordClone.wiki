@@ -54,8 +54,23 @@ BONUS - After clicking the server have the ability to invite other users to the 
 - Click on my direct message tab to see all the users who have DM'd me, then click on a user and view the messages between us.
 
 ### Update
-- As a logged in user, I should be able edit the post that I have made.
+- As a logged in user, I should be able edit the message that I have made.
 ### Acceptance Criteria: I should be able to...
+- Able to tell a message posted belongs to the user by a UI Element.
+- Click on the UI element and be able to the Text in my post.
+- Post is updated as the edit is submitted.
+
+### Delete
+- As a logged in user, I should be able to delete a message that I have posted.
+### Acceptance Criteria: I should be able to...
+- Select a an option in the Message UI element to delete a message.
+- See a confirmation box asking if I want to delete the message.
+- Able to cancel the delete if I change my mind.
+
+## 3. Channels
+
+
+
 
 
 
