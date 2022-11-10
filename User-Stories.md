@@ -48,28 +48,71 @@ BONUS - After clicking the server have the ability to invite other users to the 
 
 ### Read
 - As a logged in user, I should be able to see the messages posted to a channel
-### Acceptance Criteria: I should be able to...
+#### Acceptance Criteria: I should be able to...
 - Click on a server that I own/join, then click on a channel and see all the posts that were posted to that channel.
 - Hover over posts that I have posted to see options to edit / delete the post.
 - Click on my direct message tab to see all the users who have DM'd me, then click on a user and view the messages between us.
 
 ### Update
 - As a logged in user, I should be able edit the message that I have made.
-### Acceptance Criteria: I should be able to...
+#### Acceptance Criteria: I should be able to...
 - Able to tell a message posted belongs to the user by a UI Element.
 - Click on the UI element and be able to the Text in my post.
 - Post is updated as the edit is submitted.
 
 ### Delete
 - As a logged in user, I should be able to delete a message that I have posted.
-### Acceptance Criteria: I should be able to...
+#### Acceptance Criteria: I should be able to...
 - Select a an option in the Message UI element to delete a message.
 - See a confirmation box asking if I want to delete the message.
 - Able to cancel the delete if I change my mind.
 
 ## 3. Channels
+### Create
+- As a logged in user, I should be able to create channels in servers I have created.
+#### Acceptance Criteria: I should be able to...
+- If I am the server owner, I should be able to click a button to create a new channel in the server.
+- If I am not the server owner, I should not be able to create a new channel in the server.
+- When I click the button to create a channel I should see a modal with the necessary forms to create a new Channel.
+- I should be able to cancel creating the channel if I change my mind.
 
 
+### Read
+- As a logged in user, I should be able to see the channels that are in a server.
+#### Acceptance Criteria: I should be able to...
+-If I Join a server, I should be able to see all the channels in the server.
+-If I am the server owner, I should be able to see the options ui element on the channels.
+- If I am not the server owner, I should not be able to see options ui element on the channels.
+
+### Update
+-As a logged in user and server owner, I should be able to update the info for channels in a server.
+#### Acceptance Criteria: I should be able to...
+- Click options ui element on a channel to open up an edit modal.
+- Update modal should have an input for text and a cancel and submit button.
+- Update Modal should have form validation that prevents me from submitting an empty field.
+
+### Delete
+- As a logged in user and server owner, I should be able to remove channels from a server.
+#### Acceptance Criteria: I should be able to...
+- Click options ui element on a channel to open up a modal with a delete option.
+- Delete Modal should have a confirmation window to confirm to delete.
+- Delete Modal should close and delete the channel from the channel list when deleted.
+
+## 4. Direct Messages
+### Create
+- As a logged in user, I should be able to select another user to start a direct message room with.
+### Acceptance Criteria: I should be able to...
+- Click on a user's Icon to see an option menu pop up.
+- Select Direct message option to start a message room with user.
+
+### Read
+- As a logged in user, I should be able to see the select the direct message rooms I am a part of.
+### Acceptance Criteria: I should be able to...
+- Select the direct message rooms I am a part of.
+- See the messages posted by both users in the room.
+- See an options UI element from the direct message rooms I am a part of.
+
+### Update
 
 
 
