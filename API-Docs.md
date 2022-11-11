@@ -234,10 +234,11 @@ user's information.
   - Body: none
 - Successful Response:
   - Body :
+       ```json
           {
              "msg" : "logout successful"
           }
-
+      ```
 ## Users
 ### Get all registered users
 Returns all users.
