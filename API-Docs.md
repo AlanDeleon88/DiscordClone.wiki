@@ -352,6 +352,7 @@ Creates a new DM room between 2 users OR if one exists with the same 2 users, re
   - Headers : 
     - application / json
   - Body : 
+  ```json
     {
       "id" : 1
       "user1_id" : 1
@@ -359,6 +360,7 @@ Creates a new DM room between 2 users OR if one exists with the same 2 users, re
       "user1_active" : true
       "user2_active" : true 
     }
+  ```
 - Error Response: Can't find user
   ```json
     {"error" : "unable to find a user with the id of {id}"}
