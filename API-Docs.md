@@ -39,3 +39,57 @@ correct role(s) or permission(s).
       "statusCode": 403
     }
     ```
+## Users
+### Get all registered users
+Returns all users.
+- Require Authentication : true
+- Request
+  - Method : GET
+  - URL: /users
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers: 
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "users": [
+                {
+                  "id" : 1,
+                  "first_name" : "John",
+                  "last_name" : "Smith",
+                  "username"  : jshimizle,
+                  "email" : "jshmiz@gmail.com",
+                  "profile_picture" : "imgurl",
+                }
+              ]
+     }
+
+    ```
+### get user by id
+- get a user by id
+- Require Authentication: true
+- Request
+  - Method : GET
+  - URL : /users/:id
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+         "user" : {
+                    "id" : 1
+                    "first_name" : "John" 
+                    "last_name"  : "Smith"
+                     
+                  
+                  }
+      }
+    ```
+
+
+
