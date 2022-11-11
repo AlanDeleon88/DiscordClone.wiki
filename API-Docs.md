@@ -124,6 +124,10 @@ Returns all users.
                                  
       }
     ```
+- Error Response:
+  ```json
+    {"error" : "unable to find a user with that id"}
+  ```
 
 
 
