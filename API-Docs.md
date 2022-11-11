@@ -58,6 +58,7 @@ user's information.
       "firstName": "John",
       "lastName": "Smith",
       "username": "jsmith",
+      "profile_picture" : "imgurl"
       "email": "john.smith@gmail.com",
       "password": "secret password"
     }
@@ -68,20 +69,21 @@ user's information.
   - Headers:
     - Content-Type: application/json
   - Body: 
-         ```json
-            "user" : {
-                    "id" : 1
-                    "first_name" : "John" 
-                    "last_name"  : "Smith"
-                    "username" : "Jsmhiz"
-                    "email" : "Jsmix@gmail.com"
-                    "profile_picture" : "imgurl"
-                    "owned_servers" : []
-                    "servers" :[]   
-                    "dm_rooms" : []
-                                 
-      }
-     ```
+      ```json
+    {
+      "id" : 1
+      "firstName": "John",
+      "lastName": "Smith",
+      "username": "jsmith",
+      "profile_picture" : "imgurl"
+      "email": "john.smith@gmail.com",
+      "owned_servers" : [],
+      "servers" : [],
+      "dm_rooms" : []
+   
+    }
+    ```
+
 - Error response: User already exists with the specified email
 
   - Status Code: 403
@@ -124,18 +126,19 @@ user's information.
   -Method: Post
   -URL : /auth/login
   - Body:
-          ```json
-              {
-                "email" : "jshmiz@gmail.com"
-                "password" : "password"
-              }
-          ```
+  - Body: 
+      ```json
+    {
+      "email" : "john.smith@gmail.com",
+      "password" : "password"
+    }
+    ```
 - Successful Response
   -Status Code: 201
   - Headers:
     -Content-Type : application/json
-  - Body: 
-              ```json
+  - Body:
+    ```json
             "user" : {
                     "id" : 1
                     "first_name" : "John" 
@@ -177,6 +180,15 @@ user's information.
 
                                     }
                                  ]
+                    "messages" : 
+                                 [
+                                    {
+                                      "id" : 1,
+                                      "sender_id" : 1,
+                                      "body" : "message"
+                                      "image" : "imgurl"
+                                    }
+                                 ] 
                                  
       }
     ```
@@ -255,7 +267,7 @@ Returns all users.
 
     ```
 ### get user by id
-- get a user by id
+- Get a user by id
 - Require Authentication: true
 - Request
   - Method : GET
@@ -325,7 +337,7 @@ Returns all users.
     {"error" : "unable to find a user with that id"}
   ```
 ### create a dm room
-Creates a new DM room between 2 users OR if one exists with the same 2 users, returns the previously created one.
+Creates a new DM room between 2 users OR if one exists with the same 2 users, returns the previously created one. url ID is the user who current user wants to DM.
   - Method : Post
   - URL : /users/:id/dm
   - Headers:
@@ -354,4 +366,101 @@ Creates a new DM room between 2 users OR if one exists with the same 2 users, re
 ### Edit user profile picture
 Change the current user's profile picture
 - Requires Authentication : true
+- Request
+  - Method : Put
+  - URL : /users/:id
+  - Headers : 
+    - Content-Type : application/json
+  - Body : 
+    ```json
+      {
+        "profile_picture" : "imgurl"  
+      }
+    ```
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+   - Content-Type : application/json
+  - Body : 
+     ```json
+        {
+          "profile_picture" : "new imgurl"
+        }
 
+     ```
+- Error Response : Cannot find user with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a user with that id"}
+  ```
+- Error Response :  Body validation
+  - Status Code : 400
+  ```json
+  {"error" : "profile_picture field required"}
+  ```
+
+## Servers
+### Get all servers
+Get all servers in the database
+ - Require Authentication : true
+ - Request : 
+  - Method : Get
+  - URL : /servers
+  - Body: none
+- Successful Response :
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+  - Body : 
+    ```json
+     {
+       "servers" : [
+                     {
+                        "id" : 1,
+                        "name" : "gamerz",
+                        "owner_id" : 1,
+                        "icon_img" : "imgurl"
+                     },
+                   ]
+     }
+    ```
+### Get server by id
+Gets a server by its id
+- Require Authentication : true
+- Request : 
+  - Method : Get
+  - URL : /servers/:id
+  - Body : none
+-Successful Response
+  -Status Code : 200
+  - Headers : 
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "id" : 1,
+        "name" : "gamerz",
+        "icon_img" : "imgurl",
+        "cover_img" : "imgurl"
+        "owner_id" : 1,
+        "members" : 
+                    [
+                      {
+                         "id" : 1,
+                         "username" : "Jsmhiz",
+                         "profile_picture" : "imgurl"
+                         "permissions_id" : 1 
+                      }
+                    ]
+        "channels" : 
+                     [
+                       {
+                         "id" : 1,
+                         "server_id" : 1,
+                         "name" : "valorantz"
+                       },
+                     ]
+      }
+   
+    ```
+  
