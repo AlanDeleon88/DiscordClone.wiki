@@ -59,7 +59,7 @@ Returns all users.
                   "id" : 1,
                   "first_name" : "John",
                   "last_name" : "Smith",
-                  "username"  : jshimizle,
+                  "username"  : "jshimizle",
                   "email" : "jshmiz@gmail.com",
                   "profile_picture" : "imgurl",
                 }
@@ -80,14 +80,48 @@ Returns all users.
     - Content-Type: application/json
   - Body:
     ```json
-      {
-         "user" : {
+            "user" : {
                     "id" : 1
                     "first_name" : "John" 
                     "last_name"  : "Smith"
-                     
-                  
-                  }
+                    "username" : "Jsmhiz"
+                    "email" : "Jsmix@gmail.com"
+                    "profile_picture" : "imgurl"
+                    "owned_servers" : 
+                                       [
+                                            {
+                                                "id" : 1
+                                                "name" : "gamerz"
+                                                "server_icon" : "imgurl"
+                                            },
+                                        ]
+                    "servers" : 
+                                  [
+                                    {
+                                        "id" : 1
+                                        "name" : "gamerz"
+                                        "server_icon" : "imgurl"
+                                        "permissions" : "owner"
+                                    },
+                                    {
+                                        "id" : 2
+                                        "name" : "schoolscool"
+                                        "server_icon" : "imgurl"
+                                        "permissions" : "member"
+                                    }
+                                ]
+                    "dm_rooms" : 
+                                [
+                                    {
+                                        "id" : 1
+                                        "user1_id" : 1
+                                        "user2_id" : 2
+                                        "user1_active" : "true"
+                                        "user2_active" : "false"
+
+                                    }
+                                 ]
+                                 
       }
     ```
 
