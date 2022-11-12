@@ -76,7 +76,7 @@
 >* current_users_servers: {servers : [servers that the user owns/joined]}
 >* currentServer: {server: {id, name, description, members, owner_id, channels: [all channels in server]}}
 >* selectedChannel: {channel: id, name, desc, messages: [all messages in the channel]}
-* }}
+* }
 >* current_users_servers: {servers : [servers that the user owns/joined]}
 >* currentServer: {server: {id, name, description, members, owner_id, channels: [all channels in server]}}
 >* selectedChannel: {channel: id, name, desc, messages: [all messages in the channel]}
