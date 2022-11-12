@@ -466,4 +466,30 @@ Gets a server by its id
       }
    
     ```
+### Get all users in a server
+Gets all the users who are a member of a server.
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /servers/:id/users
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+           "users" : [
+                       {
+                          "id" : 1,
+                          "username" : "JShmiz",
+                          "profile_picture" : "imgurl"
+                          "permissions_id" : 1
+                       }
+                     ]
+        }
+
+
+      ```
   
