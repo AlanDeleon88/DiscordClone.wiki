@@ -982,16 +982,17 @@ Post a message in a direct message room by it id
     - Body : 
       ```json
           {
+             "id" : 1,
              "sender_id" : 1,
              "dm_room_id" : 1
              "body" : "hey",
              "image_url" : "imgurl" 
           }
       ```
-- Error Response : Cannot find channel with that Id
+- Error Response : Cannot find DM room with that Id
   - Status Code : 404
   ```json
-    {"error" : "unable to find a channel with that id"}
+    {"error" : "unable to find a DM room with that id"}
   ```
 - Error response: Body validation errors
 
@@ -1010,7 +1011,7 @@ Post a message in a direct message room by it id
     }
     ``` 
 ### Edit a DM room active status
-Changes users active status in dm room, which in turns sets its visibility
+Changes users active status in DM room, which in turns sets its visibility
 - Require Authentication : true
 - Request
   - Method : Put
@@ -1030,8 +1031,214 @@ Changes users active status in dm room, which in turns sets its visibility
             "user2_active" : "true"
           }
       ```
-- Error Response : Cannot find channel with that Id
+- Error Response : Cannot find DM room with that Id
   - Status Code : 404
   ```json
-    {"error" : "unable to find a channel with that id"}
+    {"error" : "unable to find a DM room with that id"}
+  ```
+## Server Messages
+### Get server message by id
+Returns a server message by id
+- Require Authentication : true
+- Request
+  - Method : get
+  - URL : /server_messages/:id
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id"
+             "sender_id" : 1,
+             "sender_username" : "Jsmhiz",
+             "sender_profile_picture" : "imgurl"
+             "channel_id" : 1,
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find a message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a message with that id"}
+  ```
+### Edit a message by Id
+Edit a message by its id
+- Require Authentication : true
+- Request
+  - Method : Put
+  - URL : /server_messages/:id
+  - Body : 
+     ```json
+         {
+           "body" : "hey",
+           "image_url" : "imgurl" 
+         }
+     ```
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id" : 1,
+             "sender_id" : 1,
+             "channel_id" : 1
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find a server message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server message with that id"}
+  ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "body": "body field required, or invalid characters",
+      }
+    }
+    ``` 
+### Delete a server message by its id
+Deletes a server message by its id
+- Require Authentication : true
+- Request
+  - Method : Delete
+  - URL : /server_messages/:id
+  - Body : none
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id" : 1,
+             "sender_id" : 1,
+             "channel_id" : 1
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find server message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server message with that id"}
+  ```
+## Direct Messages
+### Get direct message by id
+Returns a direct message by id
+- Require Authentication : true
+- Request
+  - Method : get
+  - URL : /direct_messages/:id
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id"
+             "sender_id" : 1,
+             "sender_username" : "Jsmhiz",
+             "sender_profile_picture" : "imgurl"
+             "dm_room_id" : 1,
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find a direct message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a direct message with that id"}
+  ```
+### Edit a direct message by Id
+Edit a direct message by its id
+- Require Authentication : true
+- Request
+  - Method : Put
+  - URL : /direct_messages/:id
+  - Body : 
+     ```json
+         {
+           "body" : "hey",
+           "image_url" : "imgurl" 
+         }
+     ```
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id" : 1
+             "sender_id" : 1,
+             "direct_id" : 1
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find a direct message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a direct message with that id"}
+  ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "body": "body field required, or invalid characters",
+      }
+    }
+    ``` 
+### Delete a direct message by its id
+Deletes a direct message by its id
+- Require Authentication : true
+- Request
+  - Method : Delete
+  - URL : /direct_messages/:id
+  - Body : none
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "id" : 1,
+             "sender_id" : 1,
+             "channel_id" : 1
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find direct message with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a direct message with that id"}
   ```
