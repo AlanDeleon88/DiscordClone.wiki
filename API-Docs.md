@@ -151,6 +151,7 @@ user's information.
                                             {
                                                 "id" : 1
                                                 "name" : "gamerz"
+                                                "description" : "for gamerz"
                                                 "server_icon" : "imgurl"
                                             },
                                         ]
@@ -159,12 +160,14 @@ user's information.
                                     {
                                         "id" : 1
                                         "name" : "gamerz"
+                                        "description" : "for gamerz"
                                         "server_icon" : "imgurl"
                                         "permissions" : "owner"
                                     },
                                     {
                                         "id" : 2
                                         "name" : "schoolscool"
+                                        "description" : "for schoolz"
                                         "server_icon" : "imgurl"
                                         "permissions" : "member"
                                     }
@@ -292,6 +295,7 @@ Returns all users.
                                             {
                                                 "id" : 1
                                                 "name" : "gamerz"
+                                                "description" : "for schoolz",
                                                 "server_icon" : "imgurl"
                                             },
                                         ]
@@ -300,13 +304,15 @@ Returns all users.
                                     {
                                         "id" : 1
                                         "name" : "gamerz"
+                                        "description" : "for schoolz",
                                         "server_icon" : "imgurl"
                                         "permissions" : "owner"
                                     },
                                     {
-                                        "id" : 2
-                                        "name" : "schoolscool"
-                                        "server_icon" : "imgurl"
+                                        "id" : 2,
+                                        "name" : "schoolscool",
+                                        "description" : "for schoolz",
+                                        "server_icon" : "imgurl",
                                         "permissions" : "member"
                                     }
                                 ]
@@ -443,6 +449,7 @@ Gets a server by its id
       {
         "id" : 1,
         "name" : "gamerz",
+        "description" : "for schoolz"
         "icon_img" : "imgurl",
         "cover_img" : "imgurl"
         "owner_id" : 1,
@@ -451,7 +458,7 @@ Gets a server by its id
                       {
                          "id" : 1,
                          "username" : "Jsmhiz",
-                         "profile_picture" : "imgurl"
+                         "profile_picture" : "imgurl",
                          "permissions_id" : 1 
                       }
                     ]
@@ -490,7 +497,7 @@ Gets all the users who are a member of a server.
                        {
                           "id" : 1,
                           "username" : "JShmiz",
-                          "profile_picture" : "imgurl"
+                          "profile_picture" : "imgurl",
                           "permissions_id" : 1
                        }
                      ]
@@ -517,7 +524,7 @@ Gets all the channels in the server
     - Body : 
       ```json
         {
-           "users" : [
+           "channels" : [
                        {
                           "id" : 1,
                           "server_id" : 1
@@ -545,6 +552,7 @@ Creates a new server
     ```json
      {
        "name" : "gamerzonly",
+       "description" : "for schoolz",
        "icon_img" : "imgurl"
      }
     ```
@@ -557,7 +565,8 @@ Creates a new server
         {
           "id" : 2,
           "owner_id" : 1,
-          "name" : "gamzerzonly"
+          "name" : "gamzerzonly",
+          "description" : "for schoolz",
           "icon_img" : "imgurl"
         }
       ```
@@ -587,6 +596,7 @@ Edit a server
     ```json
      {
        "name" : "gamerzonly",
+       "description" : "for schoolz",
        "icon_img" : "imgurl"
      }
     ```
@@ -660,6 +670,7 @@ Creates a new server
     ```json
      {
        "name" : "chillGamez",
+       "description" : "for schoolz"
      }
     ```
 - Successful Response
