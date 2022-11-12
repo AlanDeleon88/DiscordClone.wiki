@@ -776,9 +776,9 @@ Edits a members permission in the  server
     {"error" : "unable to find a user with that id"}
   ```
 - Error Response : Body validation
-  - Status Code : 404
+  - Status Code : 401
   ```json
-    {"permission" : "invalid permission"}
+     {"permission" : "invalid permission"}
   ```
 ### Kick a member from server
 Removes user from server
