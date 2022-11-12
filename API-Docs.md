@@ -402,7 +402,6 @@ Change the current user's profile picture
   ```json
   {"error" : "profile_picture field required"}
   ```
-
 ## Servers
 ### Get all servers
 Get all servers in the database
@@ -740,6 +739,79 @@ Leave a server as a member
   ```json
     {"error" : "unable to find a server with that id"}
   ```
+### edit a members from permissions
+Edits a members permission in the  server
+- Require Authentication : true, must be server owner
+- Request
+  - Method : put
+  - URL : /servers/:id/users/:userId
+  - Body :
+         ```json
+           {
+             "permission" : "Moderator"
+           }
+         ```
+
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 1,
+          "user_id" : 1,
+          "server_id" : 2,
+          "permissions_id" : 2,
+        }
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+- Error Response : Cannot find user with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a user with that id"}
+  ```
+- Error Response : Body validation
+  - Status Code : 404
+  ```json
+    {"permission" : "invalid permission"}
+  ```
+### Kick a member from server
+Removes user from server
+- Require Authentication : true must be server owner
+- Request
+  - Method : Delete
+  - URL : /servers/:id/users/:userId
+  - Body : none
+
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 1,
+          "user_id" : 1,
+          "server_id" : 2,
+          "permissions_id" : 1,
+        }
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+- Error Response : Cannot find user with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a user with that id"}
+  ```
+
 ## Channels
 ### Get channel by Id
 returns a specific channel by its Id
