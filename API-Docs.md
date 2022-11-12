@@ -460,7 +460,8 @@ Gets a server by its id
                        {
                          "id" : 1,
                          "server_id" : 1,
-                         "name" : "valorantz"
+                         "name" : "valorantz",
+                         "description" : "for the dinks"
                        },
                      ]
       }
@@ -521,6 +522,7 @@ Gets all the channels in the server
                           "id" : 1,
                           "server_id" : 1
                           "name" : "valorantzz",
+                          "description" : "for the dinks"
           
                        }
                      ]
@@ -670,6 +672,7 @@ Creates a new server
           "id" : 1,
           "server_id" : 2,
           "name" : "chillGamez"
+          "description" : "for chillz and gamez"
         }
       ```
 - Error response: Body validation errors
@@ -828,9 +831,9 @@ returns a specific channel by its Id
       ```json
         {
            "id" : 1,
-            "server_id" : 1,
+           "server_id" : 1,
            "name" : "valorantz"
-
+           "description" : "for the dinks"
         }
       ```
 - Error Response : Cannot find channel with that Id
@@ -885,7 +888,7 @@ Post a message to a channel by its id
     - Body : 
       ```json
         {
-           "user_id" : 1,  
+           "sender_id" : 1,  
            "body" : "hai guyz",
            "image" : "imgurl"
         }
@@ -926,6 +929,7 @@ Edit a channel by it id
       ```json
         {
           "name" : "edited name"
+          "description" : "edited desc"
         }
       ```
 - Error Response : Cannot find channel with that Id
