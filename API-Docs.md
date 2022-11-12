@@ -334,6 +334,7 @@ Returns all users.
       }
     ```
 - Error Response: Can't find user
+  - Status Code : 404
   ```json
     {"error" : "unable to find a user with that id"}
   ```
@@ -466,6 +467,11 @@ Gets a server by its id
       }
    
     ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
 ### Get all users in a server
 Gets all the users who are a member of a server.
 - Require Authentication : true
@@ -492,4 +498,247 @@ Gets all the users who are a member of a server.
 
 
       ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+### Get all channels in a server
+Gets all the channels in the server
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /servers/:id/channels
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+           "users" : [
+                       {
+                          "id" : 1,
+                          "server_id" : 1
+                          "name" : "valorantzz",
+          
+                       }
+                     ]
+        }
+
+
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+### Create a new server
+Creates a new server
+- Require Authentication : true
+- Request
+  - Method : Post
+  - URL : /servers/
+  - Body : 
+    ```json
+     {
+       "name" : "gamerzonly",
+       "icon_img" : "imgurl"
+     }
+    ```
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 2,
+          "owner_id" : 1,
+          "name" : "gamzerzonly"
+          "icon_img" : "imgurl"
+        }
+      ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "name field required, or invalid characters",
+      }
+    }
+    ```
+### Edit a server
+Edit a server
+- Require Authentication : true
+- Request
+  - Method : Put
+  - URL : /servers/:id
+  - Body : 
+    ```json
+     {
+       "name" : "gamerzonly",
+       "icon_img" : "imgurl"
+     }
+    ```
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 2,
+          "owner_id" : 1,
+          "name" : "gamzerzonlyEdit"
+          "icon_img" : "imgurlEdit"
+        }
+      ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "name field required, or invalid characters",
+        "server_icon" : "please provide a url for the new icon"
+      }
+    }
+    ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+### Delete a server
+Delete a server
+- Require Authentication : true
+- Request
+  - Method : Delete
+  - URL : /servers/:id
+  - Body : none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 2,
+          "owner_id" : 1,
+          "name" : "gamzerzonly"
+          "icon_img" : "imgurl"
+        }
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+### Create a new channel in server
+Creates a new server
+- Require Authentication : true
+- Request
+  - Method : Post
+  - URL : /servers/:id/channels
+  - Body : 
+    ```json
+     {
+       "name" : "chillGamez",
+     }
+    ```
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 1,
+          "server_id" : 2,
+          "name" : "chillGamez"
+        }
+      ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "name field required, or invalid characters",
+      }
+    }
+    ```
+### Join a server
+Join a server as a member
+- Require Authentication : true
+- Request
+  - Method : Post
+  - URL : /servers/:id/join
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 1,
+          "user_id" : 1,
+          "server_id" : 2,
+          "permissions_id" : 1,
+        }
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+### Leave a server
+Leave a server as a member
+- Require Authentication : true
+- Request
+  - Method : Delete
+  - URL : /servers/:id/leave
+  - Body : none
+
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "id" : 1,
+          "user_id" : 1,
+          "server_id" : 2,
+          "permissions_id" : 1,
+        }
+      ```
+- Error Response : Cannot find server with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a server with that id"}
+  ```
+
   
