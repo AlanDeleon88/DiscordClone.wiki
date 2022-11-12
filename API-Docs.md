@@ -740,5 +740,298 @@ Leave a server as a member
   ```json
     {"error" : "unable to find a server with that id"}
   ```
+## Channels
+### Get channel by Id
+returns a specific channel by its Id
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /channel/:id
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+           "id" : 1,
+            "server_id" : 1,
+           "name" : "valorantz"
 
-  
+        }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+### Get all messages in a channel by id
+Returns an array of all the messages in a channel
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /channel/:id/messages
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "messages" : 
+                       [
+                         {
+                           "id" : 1,
+                           "sender_id" : 1,
+                           "channel_id" : 1,
+                           "body" : "hey guys!",
+                           "image_url" : "imgurl",
+                           "username" : "Jshmiz",
+                           "profile_pic" : "imgurl" 
+                         }
+                       ]
+        }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+### Post a message to a channel
+Post a message to a channel by its id
+- Require Authentication : true
+- Request
+  - Method : Post
+  - URL : /channel/:id
+  - Body :  none
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+           "user_id" : 1,  
+           "body" : "hai guyz",
+           "image" : "imgurl"
+        }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "body": "body field required, or invalid characters",
+      }
+    }
+    ```
+### Edit a channel
+Edit a channel by it id
+- Require Authentication : true
+- Request
+  - Method : Put
+  - URL : /channel/:id
+  - Body :  none
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+          "name" : "edited name"
+        }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "name field required, or invalid characters",
+      }
+    }
+    ``` 
+### Delete a channel
+Delete a channel by its id
+- Require Authentication : true user must be server owner.
+- Request
+  - Method : Delete
+  - URL : /channel/:id
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : none
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+## Dm rooms
+### Get all messages in a DM room
+Returns an array of all messages in a DM room by its id
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /dm_rooms/:id/messages
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+            "messages" : 
+                       [
+                         {
+                           "id" : 1,
+                           "sender_id" : 1,
+                           "channel_id" : 1,
+                           "body" : "hey guys!",
+                           "image_url" : "imgurl",
+                           "username" : "Jshmiz",
+                           "profile_pic" : "imgurl" 
+                         }
+                       ]
+        }
+      ```
+- Error Response : Cannot find a DM room with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a DM room with that id"}
+  ```
+## Get all users in DM room
+Returns an array of all users in a dm room
+- Require Authentication : true
+- Request
+  - Method : Get
+  - URL : /dm_rooms/:id/users
+  - Body :  none
+- Successful Response
+  - Status Code : 200
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+        {
+            "users" : 
+                       [
+                         {
+                           "id" : 1,
+                           "username" : "Jshmitz",
+                           "profile_picture" : "imgurl"
+                         },
+                         {
+                           "id" : 2,
+                           "username" : "JaneDog",
+                           "profile_picture" : "imgurl"
+                         }
+                       ]
+        }
+- Error Response : Cannot find a DM room with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a DM room with that id"}
+  ```
+### Post a direct message in a DM room
+Post a message in a direct message room by it id
+- Require Authentication : true
+- Request
+  - Method : Post
+  - URL : /dm_rooms/:id
+  - Body : 
+     ```json
+         {
+           "sender_id" : 1,
+           "body" : "hey",
+           "image_url" : "imgurl" 
+         }
+     ```
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+             "sender_id" : 1,
+             "dm_room_id" : 1
+             "body" : "hey",
+             "image_url" : "imgurl" 
+          }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "body": "body field required, or invalid characters",
+      }
+    }
+    ``` 
+### Edit a DM room active status
+Changes users active status in dm room, which in turns sets its visibility
+- Require Authentication : true
+- Request
+  - Method : Put
+  - URL : /dm_rooms/:id
+  - Body : none
+- Successful Response
+  - Status Code : 201
+  - Headers : 
+    - Content-Type : application/json
+    - Body : 
+      ```json
+          {
+            "id" : 1,
+            "user1_id" : 1,
+            "user2_id" : 2,
+            "user1_active" : "false"
+            "user2_active" : "true"
+          }
+      ```
+- Error Response : Cannot find channel with that Id
+  - Status Code : 404
+  ```json
+    {"error" : "unable to find a channel with that id"}
+  ```
